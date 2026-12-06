@@ -1,35 +1,45 @@
+
 # Product Data Scraper
 
-A Python-based web scraping tool that collects product information from [Books to Scrape](https://books.toscrape.com/), processes the extracted data, and exports it to CSV and Excel files.
+A Python web scraping project that extracts product information from [Books to Scrape](https://books.toscrape.com/), processes the collected data, removes duplicates, and exports structured datasets to CSV and Excel.
 
 ## Features
 
-- Extracts product data from all available catalogue pages.
-- Automatically discovers and scrapes product categories.
-- Collects data from 50 categories and 1,000 products.
-- Handles HTTP errors, timeouts, and temporary network failures.
-- Retries failed requests with exponential backoff.
-- Removes duplicate products using product URLs.
-- Validates and processes extracted data.
-- Exports results to CSV and Excel.
-- Logs scraping activity and errors.
-- Includes automated tests with pytest.
+- Automatic discovery of product categories
+- Full catalogue pagination
+- Extraction of product information from all 50 categories
+- HTTP error handling and automatic retries
+- Exponential backoff for temporary network failures
+- Duplicate detection and removal
+- Data cleaning and validation
+- CSV and Excel export
+- Logging of scraping operations
+- Automated tests with pytest
 
-## Data Fields
+## Project Results
 
-Each product contains the following fields:
+| Metric                 |  Result |
+| ---------------------- | ------: |
+| Products collected     |   1,000 |
+| Categories processed   |      50 |
+| Duplicate product URLs |       0 |
+| Missing values         |       0 |
+| Automated tests passed | 13 / 13 |
 
+## Extracted Data
 
-| Field          | Description                 |
-| ---------------- | ----------------------------- |
-| `product_name` | Product title               |
-| `price`        | Product price               |
-| `rating`       | Rating from 1 to 5          |
-| `availability` | Stock availability          |
-| `product_url`  | Product page URL            |
-| `category`     | Product category            |
-| `scraped_at`   | Date and time of extraction |
-| `source_url`   | Source catalogue page       |
+Each product record contains:
+
+| Field            | Description           |
+| ---------------- | --------------------- |
+| `product_name` | Product title         |
+| `price`        | Product price         |
+| `rating`       | Rating from 1 to 5    |
+| `availability` | Stock availability    |
+| `product_url`  | Product page URL      |
+| `category`     | Product category      |
+| `scraped_at`   | Extraction timestamp  |
+| `source_url`   | Source catalogue page |
 
 ## Tech Stack
 
@@ -43,8 +53,7 @@ Each product contains the following fields:
 ## Project Structure
 
 ```text
-01_product_data_scraper/
-│
+product-data-scraper/
 ├── src/
 │   ├── __init__.py
 │   ├── main.py
@@ -53,22 +62,22 @@ Each product contains the following fields:
 │   ├── parser.py
 │   ├── processor.py
 │   └── exporter.py
-│
 ├── tests/
 │   ├── __init__.py
 │   ├── test_parser.py
 │   ├── test_processor.py
 │   ├── test_exporter.py
 │   └── test_scraper.py
-│
 ├── scripts/
 │   └── check_output.py
-│
 ├── output/
+│   ├── products.csv
+│   └── products.xlsx
 ├── logs/
-├── requirements.txt
+├── .gitignore
+├── LICENSE
 ├── README.md
-└── .gitignore
+└── requirements.txt
 ```
 
 ## Installation
@@ -86,7 +95,7 @@ cd product-data-scraper
 python -m venv .venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the environment
 
 Windows PowerShell:
 
@@ -114,41 +123,29 @@ Run the scraper from the project root:
 python -m src.main
 ```
 
-The scraper will:
-
-1. Open the website.
-2. Discover available product categories.
-3. Navigate through category pages.
-4. Extract product information.
-5. Process and validate the collected data.
-6. Remove duplicate products.
-7. Export the results.
+The scraper automatically discovers categories, navigates through available pages, extracts product information, processes the data, and exports the results.
 
 ## Output
 
-The generated files are saved in the `output/` directory:
+Generated files are saved in the `output/` directory:
 
 - `products.csv`
 - `products.xlsx`
 
-Scraping logs are saved in:
-
-```text
-logs/scraper.log
-```
+Scraping logs are saved in `logs/scraper.log`.
 
 ## Configuration
 
-Scraping parameters can be changed in `src/config.py`.
+Scraping parameters can be adjusted in `src/config.py`:
 
-Available settings include:
-
-- `BASE_URL` — target website.
-- `MAX_PAGES` — maximum pages per category (`None` means all available pages).
-- `REQUEST_TIMEOUT` — HTTP request timeout.
-- `REQUEST_DELAY` — delay between successful requests.
-- `MAX_RETRIES` — maximum number of retries.
-- `BACKOFF_FACTOR` — exponential backoff multiplier.
+| Setting             | Description                                                    |
+| ------------------- | -------------------------------------------------------------- |
+| `BASE_URL`        | Target website                                                 |
+| `MAX_PAGES`       | Maximum pages per category; `None` means all available pages |
+| `REQUEST_TIMEOUT` | HTTP request timeout                                           |
+| `REQUEST_DELAY`   | Delay between successful requests                              |
+| `MAX_RETRIES`     | Maximum number of retries                                      |
+| `BACKOFF_FACTOR`  | Exponential backoff multiplier                                 |
 
 ## Testing
 
@@ -158,33 +155,14 @@ Run the automated test suite:
 pytest -v
 ```
 
-The tests cover:
+Tests cover:
 
-- Product parsing.
-- Category and pagination parsing.
-- Data processing.
-- Duplicate removal.
-- CSV and Excel exports.
-- HTTP request handling and retries.
-
-## Validation Results
-
-Latest successful run:
-
-
-| Metric                 |  Result |
-| ------------------------ | --------: |
-| Products collected     |   1,000 |
-| Categories             |      50 |
-| Duplicate product URLs |       0 |
-| Missing values         |       0 |
-| Automated tests passed | 13 / 13 |
-
-## Limitations
-
-- The scraper is configured for the Books to Scrape website.
-- Website structure changes may require parser updates.
-- Network availability and server responses can affect scraping results.
+- Product and category parsing
+- Pagination handling
+- Data processing and duplicate removal
+- CSV and Excel exports
+- HTTP request handling
+- Retry behavior
 
 ## Responsible Scraping
 
@@ -194,8 +172,4 @@ Use reasonable request delays, respect website terms and access policies, and av
 
 ## License
 
-MIT
-
-```
-
-```
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
