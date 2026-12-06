@@ -1,4 +1,3 @@
-
 # Product Data Scraper
 
 A Python-based web scraping tool that collects product information from [Books to Scrape](https://books.toscrape.com/), processes the extracted data, and exports it to CSV and Excel files.
@@ -20,8 +19,9 @@ A Python-based web scraping tool that collects product information from [Books t
 
 Each product contains the following fields:
 
-| Field            | Description                 |
-| ---------------- | --------------------------- |
+
+| Field          | Description                 |
+| ---------------- | ----------------------------- |
 | `product_name` | Product title               |
 | `price`        | Product price               |
 | `rating`       | Rating from 1 to 5          |
@@ -76,8 +76,8 @@ Each product contains the following fields:
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd 01_product_data_scraper
+git clone https://github.com/m0ney0nline7arn-afk/product-data-scraper.git
+cd product-data-scraper
 ```
 
 ### 2. Create a virtual environment
@@ -171,8 +171,9 @@ The tests cover:
 
 Latest successful run:
 
+
 | Metric                 |  Result |
-| ---------------------- | ------: |
+| ------------------------ | --------: |
 | Products collected     |   1,000 |
 | Categories             |      50 |
 | Duplicate product URLs |       0 |
