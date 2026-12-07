@@ -1,4 +1,3 @@
-
 # Product Data Scraper
 
 A Python web scraping project that extracts product information from [Books to Scrape](https://books.toscrape.com/), processes the collected data, removes duplicates, and exports structured datasets to CSV and Excel.
@@ -172,4 +171,4 @@ Use reasonable request delays, respect website terms and access policies, and av
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [License](License) file for details.
