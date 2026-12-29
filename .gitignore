@@ -14,6 +14,11 @@ logs/*.log
 # Environment variables and secrets
 .env
 .env.*
+!.env.example
+
+# Локальные базы приложения
+data/*.sqlite*
+data/*.db*
 
 # IDE
 .idea/

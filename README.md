@@ -1,174 +1,133 @@
-# Product Data Scraper
+# Мониторинг цен
 
-A Python web scraping project that extracts product information from [Books to Scrape](https://books.toscrape.com/), processes the collected data, removes duplicates, and exports structured datasets to CSV and Excel.
+Локальное приложение для наблюдения за ценами и наличием товаров у разрешённых поставщиков. Сотрудник сопоставляет предложения, просматривает историю и выгружает отчёты для закупок. Приложение не изменяет цены в магазинах.
 
-## Features
+## Возможности
 
-- Automatic discovery of product categories
-- Full catalogue pagination
-- Extraction of product information from all 50 categories
-- HTTP error handling and automatic retries
-- Exponential backoff for temporary network failures
-- Duplicate detection and removal
-- Data cleaning and validation
-- CSV and Excel export
-- Logging of scraping operations
-- Automated tests with pytest
+- Каталог с редактированием, отключением и импортом CSV и XLSX.
+- Источники и ручные привязки предложений по адресу или внешнему идентификатору.
+- Сбор HTML с тайм-аутами, ограниченными повторами и задержками.
+- История SQLite, сравнение цен в одной валюте, события изменения цены и наличия.
+- Журналы запусков, ошибок и отклонённых записей.
+- Русскоязычный интерфейс Streamlit с тёмной темой и десятью разделами.
+- Пять типов отчётов с фильтрами, предпросмотром и экспортом Excel и CSV.
+- Автономная демонстрация с 150 товарами, тремя источниками и историей за 30 дней.
 
-## Project Results
+## Скриншоты
 
-| Metric                 |  Result |
-| ---------------------- | ------: |
-| Products collected     |   1,000 |
-| Categories processed   |      50 |
-| Duplicate product URLs |       0 |
-| Missing values         |       0 |
-| Automated tests passed | 13 / 13 |
+![Обзор](docs/screenshots/01_overview.png)
 
-## Extracted Data
+| Раздел | Скриншот |
+| --- | --- |
+| Товары | [Каталог](docs/screenshots/02_products.png) |
+| Сбор данных | [Форма сбора](docs/screenshots/03_collection.png) |
+| Сравнение цен | [Предложения поставщиков](docs/screenshots/04_comparison.png) |
+| История цен | [График истории](docs/screenshots/05_price_history.png) |
+| Изменения | [Журнал событий](docs/screenshots/06_changes.png) |
+| Отчёты | [Предпросмотр отчёта](docs/screenshots/07_reports.png) |
 
-Each product record contains:
+Снимки сделаны в браузере на работающем приложении с отдельной временной демобазой.
 
-| Field            | Description           |
-| ---------------- | --------------------- |
-| `product_name` | Product title         |
-| `price`        | Product price         |
-| `rating`       | Rating from 1 to 5    |
-| `availability` | Stock availability    |
-| `product_url`  | Product page URL      |
-| `category`     | Product category      |
-| `scraped_at`   | Extraction timestamp  |
-| `source_url`   | Source catalogue page |
+## Установка и запуск
 
-## Tech Stack
+Требуются Python и доступ к интернету для первоначальной установки пакетов. Проверенная среда — Windows 11 с Python 3.15. На Linux используются те же зависимости и команды приложения. Установка на Linux отдельно не проверялась.
 
-- Python
-- Requests
-- BeautifulSoup4
-- Pandas
-- OpenPyXL
-- Pytest
+Выполняйте команды из корня репозитория.
 
-## Project Structure
-
-```text
-product-data-scraper/
-├── src/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── config.py
-│   ├── scraper.py
-│   ├── parser.py
-│   ├── processor.py
-│   └── exporter.py
-├── tests/
-│   ├── __init__.py
-│   ├── test_parser.py
-│   ├── test_processor.py
-│   ├── test_exporter.py
-│   └── test_scraper.py
-├── scripts/
-│   └── check_output.py
-├── output/
-│   ├── products.csv
-│   └── products.xlsx
-├── logs/
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
-```
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/m0ney0nline7arn-afk/product-data-scraper.git
-cd product-data-scraper
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the environment
-
-Windows PowerShell:
+### Windows PowerShell
 
 ```powershell
-.venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Linux / macOS:
+### Linux
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 4. Install dependencies
+Откройте адрес, который выведет Streamlit, обычно `http://localhost:8501`. После активации виртуального окружения на Windows можно использовать короткую команду `python -m streamlit run app.py`.
+
+## Демонстрация
+
+При первом запуске выберите «Демонстрация». База создаётся автоматически в `data/demo.sqlite3`. Интерфейс сам запускает локальный HTTP-источник при сборе. Интернет не требуется.
+
+1. Откройте «Обзор» и выберите товар.
+2. В «Сборе данных» выберите один товар и сценарий «Снижение цены».
+3. Нажмите «Начать сбор».
+4. Откройте «Изменения», затем «Историю цен» и «Отчёты».
+
+Сброс доступен в «Настройках» после подтверждения. Рабочая база хранится отдельно в `data/real.sqlite3`. Команды для автономного запуска источника из терминала приведены в [инструкции демонстрационного источника](docs/DEMO_SOURCE.md).
+
+## Источники и отчёты
+
+Для рабочих данных переключитесь в режим «Реальные данные». Добавьте товар и источник, затем создайте привязку в карточке товара. Для HTML укажите CSS-селекторы полей и валюту источника. Проверьте подключение в разделе «Источники» перед сбором.
+
+В «Отчётах» выберите тип, период, источники и категории. Пустой выбор источников или категорий включает все значения. Предпросмотр показывает до 200 строк, файлы содержат всю выбранную выборку. Для результатов запуска выберите запуск. Название отчёта и разделитель CSV задаются в «Настройках».
+
+Подробности подключения и передачи приложения приведены в [инструкции адаптации](docs/CLIENT_ADAPTATION.md). Сценарий показа находится в [DEMO_SCENARIO.md](docs/DEMO_SCENARIO.md).
+
+## Архитектура
+
+| Путь | Назначение |
+| --- | --- |
+| `app.py`, `ui/` | Навигация и страницы Streamlit |
+| `src/adapters/` | Извлечение HTML и проверка подключения |
+| `src/services/` | Сбор, сравнение, события, импорт и выборки отчётов |
+| `src/storage/` | SQLite, миграции и репозитории |
+| `src/validation.py` | Нормализация цен, валют, наличия и дат |
+| `src/report_export.py` | Подготовка CSV и Excel |
+| `src/demo/` | Генератор и локальный HTTP-источник |
+| `tests/` | Тесты логики и интерфейса |
+| `src/main.py` | Сохранённый пакетный CLI для Books to Scrape |
+
+Старый CLI запускается командой `python -m src.main` и обращается к внешнему учебному сайту. Его результаты сохраняются в `output/`, журнал — в `logs/`. Для демонстрации нового интерфейса CLI не нужен.
+
+## Настройки окружения
+
+Пример переменных находится в `.env.example`. Приложение читает переменные процесса. Файл `.env` автоматически не загружается.
+
+| Переменная | Значение по умолчанию |
+| --- | --- |
+| `PDS_APP_NAME` | Мониторинг цен |
+| `PDS_DATABASE` | `data/real.sqlite3` |
+| `PDS_DEMO_DATABASE` | `data/demo.sqlite3` |
+| `PDS_CURRENCY` | `UZS` |
+| `PDS_CHANGE_THRESHOLD` | 5 |
+| `PDS_STALE_HOURS` | 24 |
+| `PDS_LOGO_PATH` | Путь к изображению логотипа, если нужен |
+
+Настройки, сохранённые в интерфейсе, имеют приоритет над начальными значениями окружения. Рабочая и демонстрационная базы должны иметь разные пути.
+
+## Проверка
 
 ```bash
-pip install -r requirements.txt
+python -m pytest -q
+python -m pip check
 ```
 
-## Usage
+Тесты используют временные базы и локальные источники. Доступ к интернету для их выполнения не нужен.
 
-Run the scraper from the project root:
+Для повторной съёмки скриншотов установите Selenium в отдельное окружение разработки и запустите команду ниже. Потребуется Chrome, Chromium или Brave с совместимым ChromeDriver.
 
 ```bash
-python -m src.main
+python -m pip install selenium
+python scripts/capture_screenshots.py --browser-binary /path/to/browser
 ```
 
-The scraper automatically discovers categories, navigates through available pages, extracts product information, processes the data, and exports the results.
+При ручной установке драйвера добавьте `--driver /path/to/chromedriver`. Скрипт создаёт временную базу и сохраняет снимки в `docs/screenshots/`.
 
-## Output
+Для браузерной проверки демонстрационного сценария в том же окружении выполните `python scripts/verify_demo_flow.py --browser-binary /path/to/browser`.
 
-Generated files are saved in the `output/` directory:
+## Ограничения
 
-- `products.csv`
-- `products.xlsx`
-
-Scraping logs are saved in `logs/scraper.log`.
-
-## Configuration
-
-Scraping parameters can be adjusted in `src/config.py`:
-
-| Setting             | Description                                                    |
-| ------------------- | -------------------------------------------------------------- |
-| `BASE_URL`        | Target website                                                 |
-| `MAX_PAGES`       | Maximum pages per category; `None` means all available pages |
-| `REQUEST_TIMEOUT` | HTTP request timeout                                           |
-| `REQUEST_DELAY`   | Delay between successful requests                              |
-| `MAX_RETRIES`     | Maximum number of retries                                      |
-| `BACKOFF_FACTOR`  | Exponential backoff multiplier                                 |
-
-## Testing
-
-Run the automated test suite:
-
-```bash
-pytest -v
-```
-
-Tests cover:
-
-- Product and category parsing
-- Pagination handling
-- Data processing and duplicate removal
-- CSV and Excel exports
-- HTTP request handling
-- Retry behavior
-
-## Responsible Scraping
-
-This project is intended for educational and demonstration purposes.
-
-Use reasonable request delays, respect website terms and access policies, and avoid overloading the target server.
-
-## License
-
-This project is licensed under the MIT License. See the [License](License) file for details.
+- HTML-адаптер рассчитан на страницы с доступными в ответе сервера полями. Сайты с авторизацией, CAPTCHA и обязательным выполнением JavaScript не поддерживаются.
+- Валютная конвертация отсутствует. Поддерживаемые валюты перечислены в `src/validation.py`.
+- Приложение предназначено для локальной работы одного сотрудника. Удалённый доступ и многопользовательская работа не предусмотрены.
+- Используйте только источники, на сбор данных с которых получено разрешение. Учитывайте условия использования и ограничения частоты запросов.
+- Условия использования кода указаны в `LICENSE.txt`. Для коммерческого распространения требуется разрешение правообладателя.
